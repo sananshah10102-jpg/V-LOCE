@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VÉLOCE | Premium Leather Icons</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">VÉLOCE</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="products.html">Products</a>
+        <a href="#">About us</a>
+        <a href="#">Contact</a>
+        <a href="#">Delivery</a>
+    </div>
+    <button class="cart-trigger" onclick="toggleCart()">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+
+  <!-- Cinematic Hero Section -->
+  <header class="hero">
+    <div class="hero-bg">
+      <!-- High-quality leather texture placeholder image -->
+      <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=1600" alt="Premium Leather Jacket">
+    </div>
+    <div class="hero-content">
+      <p class="hero-tag">Handcrafted Heritage</p>
+      <h1>Skins That Tell <br><em>A Story</em></h1>
+      <p class="hero-sub">Full-grain leather tailored to perfection. Built for a lifetime of character.</p>
+      <a href="products.html" class="cta-btn">Explore The Products</a>
+    </div>
+  </header>
+
+  <!-- Curated Collection Grid -->
+  <main class="collection-container" id="collection">
+    <div class="section-header">
+      <h2>The Core Pieces</h2>
+      <p>Finest cuts. Matte finishes. Tailored silhouettes.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="img-container">
+          <img src="https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&q=80&w=600" alt="The Obsidian Trench">
+          <button class="quick-add" onclick="addToCart('The Obsidian Trench', 485)">+ Quick Add</button>
+        </div>
+        <div class="product-info">
+          <h3>The Obsidian Trench</h3>
+          <p class="product-price">$485.00</p>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="img-container">
+          <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&q=80&w=600" alt="The Cognac Café Racer">
+          <button class="quick-add" onclick="addToCart('The Cognac Café Racer', 395)">+ Quick Add</button>
+        </div>
+        <div class="product-info">
+          <h3>The Cognac Café Racer</h3>
+          <p class="product-price">$395.00</p>
+        </div>
+      </div>
+    </div>
+  </main>
+    
+    <section class="section-four section" id="Offers">
+        <div class="section-four-container">
+            <div class="content">
+                <h1 class="section-four-offer">50% off</h1>
+                <h1 class="section-four-heading">Special Collection</h1>
+                <button class="section-four-btn">Shop Now</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ---Section Five--- -->
+     <section class="section-five section" id="Collection">
+          <h1 class="section-heading">Collection</h1>
+          <div class="grid-card-container">
+              <div class="grid-card" collection="BWShirt"></div>
+              <div class="grid-card" collection="SShirt"></div>
+              <div class="grid-card" collection="SkyShirt"></div>
+              <div class="grid-card" collection="SHEIN"></div>
+              <div class="grid-card" collection="STRIPPED"></div>
+              <div class="grid-card" collection="BROWN"></div>
+          </div>
+     </section>
+
+  <!-- Sliding Cart Drawer (The Interactive Hook) -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Wardrobe</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+
+    <!-- Gamified Free Shipping Tracker -->
+    <div class="shipping-tracker">
+      <p id="shipping-text">Add an item to unlock **Complimentary Premium Shipping**.</p>
+      <div class="progress-bar"><div class="progress-fill" id="progressBar" style="width: 0%;"></div></div>
+    </div>
+
+    <div class="cart-items" id="cartItemsList">
+      <!-- Dynamic Items will drop here via JS -->
+      <p class="empty-msg">Your cart is currently empty.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span class="total-price" id="cartSubtotal">$0.00</span>
+      </div>
+      <button class="checkout-btn">Proceed to Secure Checkout</button>
+    </div>
+  </div>
+    
+    <!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <div class="footer-brand">
+
+      <h2>VÉLOCE</h2>
+
+      <p>
+        Premium handcrafted leather pieces designed with timeless elegance and modern luxury.
+      </p>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h3>Quick Links</h3>
+
+      <a href="#">Home</a>
+      <a href="products.html">Products</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h3>Collections</h3>
+
+      <a href="#">Leather Jackets</a>
+      <a href="#">Winter Coats</a>
+      <a href="#">Luxury Wear</a>
+      <a href="#">Streetwear</a>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h3>Newsletter</h3>
+
+      <p class="footer-news">
+        Subscribe for exclusive luxury drops and offers.
+      </p>
+
+      <div class="footer-input">
+
+        <input type="email" placeholder="Your Email">
+
+        <button>
+          Join
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 VÉLOCE — Crafted For Icons
+    </p>
+
+  </div>
+
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

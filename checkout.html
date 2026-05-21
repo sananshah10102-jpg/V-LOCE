@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VÉLOCE | Checkout</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#0a0a0a;
+  color:white;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar{
+  width:100%;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:25px 7%;
+
+  border-bottom:1px solid rgba(255,255,255,0.06);
+
+  background:#111;
+}
+
+.logo{
+  font-size:38px;
+  font-family:'Cormorant Garamond',serif;
+  color:#f5d08a;
+  letter-spacing:4px;
+}
+
+/* CHECKOUT */
+
+.checkout-container{
+
+  max-width:1400px;
+
+  margin:auto;
+
+  padding:80px 7%;
+
+  display:grid;
+  grid-template-columns:1.3fr 0.7fr;
+
+  gap:50px;
+}
+
+/* LEFT */
+
+.checkout-form{
+
+  background:#111;
+
+  padding:50px;
+
+  border-radius:35px;
+
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.checkout-form h1{
+  font-size:70px;
+  margin-bottom:40px;
+
+  font-family:'Cormorant Garamond',serif;
+}
+
+.form-group{
+  margin-bottom:25px;
+}
+
+.form-group label{
+  display:block;
+  margin-bottom:10px;
+
+  color:#d1d5db;
+}
+
+.form-group input{
+
+  width:100%;
+
+  padding:18px;
+
+  border:none;
+
+  border-radius:18px;
+
+  background:#1a1a1a;
+
+  color:white;
+
+  font-size:16px;
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+/* RIGHT */
+
+.order-summary{
+
+  background:#111;
+
+  padding:40px;
+
+  border-radius:35px;
+
+  height:fit-content;
+
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.order-summary h2{
+  font-size:42px;
+  margin-bottom:30px;
+
+  font-family:'Cormorant Garamond',serif;
+}
+
+.summary-item{
+  display:flex;
+  justify-content:space-between;
+
+  margin-bottom:20px;
+
+  color:#d1d5db;
+}
+
+.summary-total{
+
+  display:flex;
+  justify-content:space-between;
+
+  margin-top:30px;
+
+  padding-top:30px;
+
+  border-top:1px solid rgba(255,255,255,0.08);
+
+  font-size:24px;
+
+  font-weight:700;
+}
+
+.checkout-btn{
+
+  width:100%;
+
+  margin-top:35px;
+
+  padding:20px;
+
+  border:none;
+
+  border-radius:50px;
+
+  background:linear-gradient(
+  to right,
+  #d4a65a,
+  #f5d08a
+  );
+
+  color:black;
+
+  font-size:17px;
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.checkout-btn:hover{
+  transform:scale(1.02);
+}
+
+/* PAYMENT */
+
+.payment-box{
+  margin-top:40px;
+}
+
+.payment-title{
+  margin-bottom:20px;
+  color:#f5d08a;
+}
+
+.payment-method{
+
+  background:#1a1a1a;
+
+  padding:18px;
+
+  border-radius:18px;
+
+  margin-bottom:15px;
+
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+    
+    /* SUCCESS POPUP */
+
+.success-popup{
+
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,0.7);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:0.4s;
+
+  z-index:9999;
+}
+
+.success-popup.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.popup-box{
+
+  background:#111;
+
+  padding:50px;
+
+  border-radius:35px;
+
+  text-align:center;
+
+  width:90%;
+  max-width:500px;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.popup-box h2{
+
+  font-size:42px;
+
+  margin-bottom:20px;
+
+  font-family:'Cormorant Garamond',serif;
+
+  color:#f5d08a;
+}
+
+.popup-box p{
+  color:#d1d5db;
+  margin-bottom:30px;
+}
+
+.popup-box button{
+
+  padding:18px 35px;
+
+  border:none;
+  border-radius:50px;
+
+  background:linear-gradient(
+  to right,
+  #d4a65a,
+  #f5d08a
+  );
+
+  font-weight:700;
+
+  cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.checkout-container{
+  grid-template-columns:1fr;
+}
+
+.checkout-form h1{
+  font-size:50px;
+}
+
+.row{
+  grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+VÉLOCE
+</div>
+
+</nav>
+
+<!-- CHECKOUT -->
+
+<div class="checkout-container">
+
+<!-- LEFT SIDE -->
+
+<div class="checkout-form">
+
+<h1>Secure Checkout</h1>
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" placeholder="Enter your full name">
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" placeholder="Enter your email">
+</div>
+
+<div class="form-group">
+<label>Street Address</label>
+<input type="text" placeholder="Enter your address">
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>City</label>
+<input type="text" placeholder="City">
+</div>
+
+<div class="form-group">
+<label>Postal Code</label>
+<input type="text" placeholder="Postal code">
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="form-group">
+<label>Phone Number</label>
+<input type="text" placeholder="+92">
+</div>
+
+<div class="form-group">
+<label>Country</label>
+<input type="text" placeholder="Pakistan">
+</div>
+
+</div>
+
+<!-- PAYMENT -->
+
+<div class="payment-box">
+
+<h3 class="payment-title">
+Payment Method
+</h3>
+
+<div class="payment-method">
+<input type="radio" checked>
+<label>Cash On Delivery</label>
+</div>
+
+<div class="payment-method">
+<input type="radio">
+<label>Credit / Debit Card</label>
+</div>
+
+<div class="payment-method">
+<input type="radio">
+<label>Bank Transfer</label>
+</div>
+
+</div>
+
+<button class="checkout-btn" onclick="placeOrder()">
+Place Secure Order
+</button>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="order-summary">
+
+<h2>Order Summary</h2>
+
+<div class="summary-item">
+<span>The Obsidian Trench</span>
+<span>$95</span>
+</div>
+
+<div class="summary-item">
+<span>Shipping</span>
+<span>Free</span>
+</div>
+
+<div class="summary-item">
+<span>Tax</span>
+<span>$10</span>
+</div>
+
+<div class="summary-total">
+<span>Total</span>
+<span>$105</span>
+</div>
+
+</div>
+
+</div>
+    
+    <!-- SUCCESS POPUP -->
+
+<div class="success-popup" id="successPopup">
+
+  <div class="popup-box">
+
+    <h2>
+      Order Placed Successfully 🎉
+    </h2>
+
+    <p>
+      Thank you for shopping with VÉLOCE.
+    </p>
+
+    <button onclick="closePopup()">
+      Continue Shopping
+    </button>
+
+  </div>
+
+</div>
+    
+    <script>
+
+function placeOrder(){
+
+document
+.getElementById("successPopup")
+.classList.add("active");
+
+}
+
+function closePopup(){
+
+document
+.getElementById("successPopup")
+.classList.remove("active");
+
+/* OPTIONAL REDIRECT */
+
+window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
+
